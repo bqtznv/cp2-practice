@@ -43,6 +43,7 @@ class Handler(BaseHTTPRequestHandler):
             REQUESTS.labels("GET", "/metrics", "200").inc()
         else:
             code, body, ctype = 404, b"not found", "text/plain"
+            REQUESTS.labels("GET", "unmatched", "404").inc()
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))

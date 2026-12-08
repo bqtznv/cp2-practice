@@ -5,7 +5,7 @@ terraform {
     docker = {
       source  = "kreuzwerker/docker"
       # Keep the provider version compatible with the lock file.
-      version = ">= 4.0"
+      version = ">= 4.6"
     }
   }
 }
