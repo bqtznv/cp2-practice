@@ -49,6 +49,4 @@ live adds the last 10. The exact rules are in `checkpoint/mark_cp2.py`.
 
 If a deploy goes wrong, undo the bad change in Git so the repository reflects the version you want.
 
-You can also roll it back on the cluster:
-
-    kubectl rollout undo deployment/notes
+Push the rollback commit to the tracked branch. Argo CD will sync the restored configuration to the cluster.
