@@ -3,8 +3,9 @@ terraform {
 
   required_providers {
     docker = {
-      source  = "kreuzwerker/docker"
-      version = ">= 4.0"
+      source = "kreuzwerker/docker"
+      # Keep the provider version compatible with the lock file.
+      version = "~> 4.6"
     }
   }
 }
