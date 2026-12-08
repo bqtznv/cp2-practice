@@ -49,4 +49,9 @@ live adds the last 10. The exact rules are in `checkpoint/mark_cp2.py`.
 
 If a deploy goes wrong, undo the bad change in Git so the repository reflects the version you want.
 
-Push the rollback commit to the tracked branch. Argo CD will sync the restored configuration to the cluster.
+Revert the bad commit and push the new commit to the tracked branch:
+
+    git revert <bad-commit>
+    git push origin main
+
+Argo CD will sync the restored configuration to the cluster.
