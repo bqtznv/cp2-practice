@@ -37,6 +37,7 @@ class Handler(BaseHTTPRequestHandler):
             code, body, ctype = 200, f"{greeting} from the notes service".encode(), "text/plain"
         elif self.path == "/notes":
             code, body, ctype = 200, str(len(NOTES)).encode(), "text/plain"
+            REQUESTS.labels("GET", "/notes", "200").inc()
         elif self.path == "/metrics":
             code, body, ctype = 200, generate_latest() + BUILD_INFO, CONTENT_TYPE_LATEST
             REQUESTS.labels("GET", "/metrics", "200").inc()
